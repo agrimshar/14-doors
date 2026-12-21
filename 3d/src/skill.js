@@ -33,7 +33,7 @@ function kPress(){
   const d=Math.abs(kShown(p,m)-kCenter(m)), w=K.width*m.width;
   kScore(d<=w*.22?1:d<=w*.5?.6:0);
 }
-function cancelCheck(){ if(!K.on) return; K.on=false; $('#check').classList.remove('on'); }
+function cancelCheck(){ cancelJob(); if(!K.on) return; K.on=false; $('#check').classList.remove('on'); }
 function updCheck(dt){
   if(!K.on) return;
   const m=K.m=checkMods();
@@ -51,5 +51,5 @@ function updCheck(dt){
   const el=$('#check'); el.style.setProperty('--hit',K.flash>0?K.flash:0); el.style.setProperty('--miss',K.flash<0?-K.flash:0);
   $('#kMod').textContent=m.why;
 }
-addEventListener('keydown',e=>{ if(K.on&&(e.code==='KeyE'||e.code==='Space')&&!e.repeat){ e.preventDefault(); kPress(); } });
-addEventListener('mousedown',e=>{ if(K.on&&S.phase==='play') kPress(); });
+addEventListener('keydown',e=>{ if(K.on&&!S.paused&&(e.code==='KeyE'||e.code==='Space')&&!e.repeat){ e.preventDefault(); kPress(); } });
+addEventListener('mousedown',e=>{ if(K.on&&S.phase==='play'&&!S.paused&&!TOUCH) kPress(); });

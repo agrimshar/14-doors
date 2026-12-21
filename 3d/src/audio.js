@@ -108,14 +108,15 @@ function riser(cfg,t,dur){
   }
 }
 
-function setMusic(cfg){
+function seqPlay(cfg){
   if(!AU.ctx) { AU.cfg=cfg; return; }
   const t=AU.ctx.currentTime;
   aMus.gain.cancelScheduledValues(t); aMus.gain.setTargetAtTime(0,t,.12);
   setTimeout(()=>{
     AU.cfg=cfg; AU.step=0; AU.bar=0; AU.rate=1; AU.dens=1; AU.wob=cfg?(cfg.wob||0):0; AU.arpI=0;
-    if(!cfg||!AU.ctx) return;
-    const n=AU.ctx.currentTime; AU.next=n+.08;
+    if(!AU.ctx) return;
+    if(!cfg){ const n=AU.ctx.currentTime; aMus.gain.cancelScheduledValues(n); aMus.gain.setTargetAtTime(1,n,.1); aLp.frequency.setTargetAtTime(18000,n,.2); return; }
+    const n=AU.ctx.currentTime; AU.next=AU.t0=n+.08;
     aMus.gain.cancelScheduledValues(n); aMus.gain.setTargetAtTime(1,n,.25);
     aLp.frequency.setTargetAtTime(cfg.lp||18000,n,.3);
   },380);

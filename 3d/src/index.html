@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fourteen Doors 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fourteen Doors</title>
+<meta name="description" content="A short autobiographical first-person game about altered states, what they cost, and finding level ground.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
@@ -20,38 +21,44 @@
       <p class="eyebrow">A true story, four days long</p>
       <h1>Fourteen <em>Doors</em></h1>
       <p class="lede">It started in my room with the door shut. Fourteen small doors were hidden around the house, and my family was on the other side of the wall. These are four days of trying to enjoy my life without losing hold of it.</p>
-      <ol class="steps">
-        <li><small>01 · The goal</small>Each day has a joy number. Reach it and be in bed before midnight. Keep three of four days.</li>
-        <li><small>02 · Do it well</small>Hold E at anything worth doing, then hit the needle in the light. Perfect pays double. Chain them for flow.</li>
-        <li><small>03 · The doors</small>Fourteen of them pay faster and cost more. Past your limit your hands stop being yours; if the family finds out, it is over.</li>
-      </ol>
-      <p id="tBest" class="best" hidden></p>
-      <button id="begin" class="btn solid">Wake up</button>
-      <p class="fine">Click to look, WASD to walk, hold E to act. Headphones on. A story, and never a guide. <span class="build">build /*BUILD*/</span></p>
+      <div class="go"><button id="begin" class="btn solid">Wake up</button><p id="tBest" class="best" hidden></p></div>
+      <div class="booky"><div id="tBook" class="book" aria-hidden="true"></div><p id="tBookN" class="lab"></p></div>
+      <p class="fine">Headphones on. A story, and never a guide. Contains drug use, flashing light and strong motion; calm visuals are in the pause menu. <span class="build">build /*BUILD*/</span></p>
+    </div>
+  </section>
+
+  <section id="morn" class="scr" aria-label="Morning">
+    <div class="anchor">
+      <p class="eyebrow" id="mEye"></p>
+      <h2 id="mDay"></h2>
+      <p class="lede" id="mWhat"></p>
+      <p class="lab">How do I start it?</p>
+      <div id="mPick" class="picks"></div>
     </div>
   </section>
 
   <section id="play" class="scr" aria-label="The house">
-    <div class="who"><span id="hDay"></span><span id="hStage" class="dim"></span>
-      <ul id="hTasks" class="tasks"></ul>
+    <div class="who house"><span id="hDay"></span><div class="bar2 clockb"><i id="hClock"></i></div><span id="hStage" class="dim"></span>
+      <ul id="hTasks" class="tasks"></ul><span id="hPerk" class="perk"></span>
     </div>
-    <div id="obj" class="obj">
-      <div class="gems" id="dGems"><i></i><i></i><i></i><i></i></div>
-      <div class="oline"><span id="tGain" class="gain"></span><span id="hJoy">0</span><span id="hGoal" class="ogoal">/ 16</span><span id="hFlow" class="flow"></span><span class="lab">joy today</span></div>
+    <div id="obj" class="obj house">
+      <div class="oline"><span id="tGain" class="gain"></span><span id="hJoy">0</span><span id="hGoal" class="ogoal">/ 18</span></div>
       <div class="bar2 obar"><i id="oBar"></i></div>
-      <p id="oText" class="lab otext"></p>
+      <p id="oText" class="otext"></p>
+      <div class="orow"><span id="hFlow" class="flow"></span><div class="gems" id="dGems"><i></i><i></i><i></i><i></i></div></div>
     </div>
-    <div id="mark" class="mark"><i></i><span id="mText"></span></div>
+    <div id="mark" class="mark house"><i></i><span id="mText"></span></div>
     <i class="dot"></i>
-    <p id="look" class="lab look">Click to look around · WASD to walk · hold E to act · Esc frees the mouse</p>
-    <button id="snd" class="link sndb">Sound on</button>
+    <p id="look" class="lab look house">Click to look · WASD · Shift · Esc</p>
     <div id="bubbles"></div>
-    <div id="lost" class="lostlab">Not in control</div>
-    <div id="hEdge" class="edge">Close to the limit</div>
+    <div id="lost" class="lostlab house">Not in control</div>
+    <div id="hEdge" class="edge house">Close to the limit</div>
     <p id="tCap" class="cap"></p>
-    <div id="prompt" class="prompt"><i id="pFill"></i><span id="pText"></span></div>
+    <div id="toast" class="toast"></div>
+    <div id="prompt" class="prompt house"><i id="pFill"></i><span id="pText"></span></div>
     <div id="check" class="check"><p id="kText" class="ktext"></p><div class="kbar"><i id="kSpot"></i><b id="kNeedle"></b></div><div class="krow"><span id="kHits" class="khits"></span><span id="kMod" class="kmod"></span></div><p id="kHint" class="lab"></p></div>
-    <div class="foot">
+    <div id="job" class="job"><div class="krow"><span id="jName" class="ktext"></span><span id="jMod" class="kmod"></span><span id="jHits" class="khits"></span></div><canvas id="jCan"></canvas><p id="jHint" class="lab"></p></div>
+    <div class="foot house">
       <div class="m4">
         <div class="mini"><span class="lab">The well</span><div class="bar2"><i id="mWell"></i></div></div>
         <div class="mini"><span class="lab">In my blood</span><div class="bar2"><i id="mLoad"></i><b id="mLim"></b></div></div>
@@ -59,6 +66,17 @@
         <div class="mini"><span class="lab">What they know</span><div class="bar2"><i id="mHome"></i></div></div>
       </div>
     </div>
+    <div id="whud">
+      <div class="wtop"><div class="bar2 wbar"><i id="wBar"></i></div><p id="wOver" class="wover"></p></div>
+      <div class="wname"><b id="wPlace"></b><span id="wName" class="lab"></span></div>
+      <div class="wgot"><b id="wGot">0</b><span id="wPar"></span><em id="wCombo"></em></div>
+      <p id="wRule" class="wrule"></p>
+      <p id="wShout" class="wshout"></p>
+      <p id="wKnock" class="wknock"></p>
+      <button id="wLeave" class="prompt on"><i id="wLeaveF"></i><span><kbd>E</kbd>Hold to come back</span></button>
+    </div>
+    <div id="stick"><i></i></div>
+    <button id="menu" class="link menu" aria-label="Pause">Pause</button>
   </section>
 
   <section id="card" class="scr" aria-label="Night">
@@ -79,20 +97,32 @@
       <p class="eyebrow" id="dKicker"></p>
       <h2 id="dTitle"></h2>
       <p class="lede" id="dText"></p>
+      <p class="ddoors" id="dDoors"></p>
       <div class="cols">
         <div class="col"><div class="grade" id="dGrade"></div><div class="bars" id="dBars"></div><div id="dLessons" class="lessons"></div></div>
         <div class="ledger" id="dLedger"></div>
       </div>
-      <button id="again" class="btn solid">Begin again</button>
+      <div class="go"><button id="again" class="btn solid">Begin again</button><button id="home" class="link">Title</button></div>
+      <p class="fine">If any of this is close to home, saying it out loud to one person is a good first door.</p>
     </div>
   </section>
+
+  <div id="pause" role="dialog" aria-label="Paused">
+    <div class="pbox">
+      <h2>Paused</h2>
+      <label class="opt"><span>Look speed</span><input id="oLook" type="range" min=".3" max="2.5" step=".1"></label>
+      <div class="opt"><span>Sound</span><button id="oSnd" class="link">On</button></div>
+      <div class="opt"><span>Calm visuals<small>Less flashing, warping and shake</small></span><button id="oCalm" class="link">Off</button></div>
+      <div class="go"><button id="pGo" class="btn solid">Carry on</button><button id="pQuit" class="link">Quit to title</button></div>
+    </div>
+  </div>
 
   <p id="nogl" class="nogl" hidden></p>
   <p id="err" class="errline" hidden></p>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script src="3d/vendor/three.min.js"></script>
+<script src="3d/vendor/GLTFLoader.js"></script>
+<script src="3d/vendor/SkeletonUtils.js"></script>
 <script>
 /*JS*/
 </script>
