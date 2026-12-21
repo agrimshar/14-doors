@@ -55,4 +55,13 @@ void main(){
 const COPY_FRAG = `precision highp float;
 out vec4 o;
 uniform sampler2D uTex; uniform vec2 uRes;
-void main(){ o=vec4(texture(uTex,gl_FragCoord.xy/uRes).rgb,1.); }`;
+float lu(vec3 c){ return dot(c,vec3(.299,.587,.114)); }
+void main(){
+  vec2 px=1./uRes, uv=gl_FragCoord.xy*px; vec3 m=texture(uTex,uv).rgb;
+  float a=lu(texture(uTex,uv+vec2(-1.,-1.)*px).rgb),b=lu(texture(uTex,uv+vec2(1.,-1.)*px).rgb),c=lu(texture(uTex,uv+vec2(-1.,1.)*px).rgb),d=lu(texture(uTex,uv+px).rgb),l=lu(m);
+  float mn=min(l,min(min(a,b),min(c,d))),mx=max(l,max(max(a,b),max(c,d)));
+  if(mx-mn<max(.03,mx*.1)){ o=vec4(m,1.); return; }
+  vec2 dir=vec2(-((a+b)-(c+d)),(a+c)-(b+d)); float rc=1./(min(abs(dir.x),abs(dir.y))+max((a+b+c+d)*.03125,.0078)); dir=clamp(dir*rc,-8.,8.)*px;
+  vec3 r1=.5*(texture(uTex,uv+dir*(-.16667)).rgb+texture(uTex,uv+dir*.16667).rgb), r2=r1*.5+.25*(texture(uTex,uv-dir*.5).rgb+texture(uTex,uv+dir*.5).rgb);
+  float l2=lu(r2); o=vec4(l2<mn||l2>mx?r1:r2,1.);
+}`;

@@ -1,7 +1,7 @@
 /* ---------- generated audio: music beds, ambience, voice (ElevenLabs) layered over the procedural sfx ---------- */
 const AUD='3d/audio/';
 const SND={bed:null,beds:{},amb:{},fx:{},voice:null,duck:1,on:false,me:{}};
-function setMusic(cfg){ AU.cfg=null; sndOpenSfx(); } // the generated beds replace the procedural sequencer; keep its sfx
+function setMusic(cfg){ sndOpenSfx(); } // in the house the generated beds play; behind a door the live sequencer does (seqPlay)
 function sndOpenSfx(){ if(AU.ctx) aMus.gain.setTargetAtTime(1,AU.ctx.currentTime,.1); } // the sfx share the sequencer's bus, which auStart leaves at 0
 function sndEl(path,loop,vol){ const a=new Audio(AUD+path); a.loop=loop; a.volume=vol; a.preload='auto'; a.tgt=vol; return a; }
 function sndLayer(map,id,path,target){ let a=map[id]; if(!a){ a=map[id]=sndEl(path,true,0); a.tgt=0; } a.tgt=target; return a; }
@@ -25,12 +25,12 @@ function sndTick(dt){
   if(!SND.on) return;
   const ph=S.phase, t=clamp(S.clock/DAYLEN), d=dominant(), hi=d&&doseK(d)>.05;
   const bed=ph==='end'?'end':ph==='play'?(hi?'high':stage()>=1?'worry':t>.62?'night':'hub'):'hub';
-  for(const k of ['hub','night','high','worry','end']) sndLayer(SND.beds,k,'music/'+k+'.mp3',k===bed?.42:0);
-  const fl=ph==='play'&&!hi?(S.flow||0):0, fb=bed==='night'?'high':'night';   // flow stacks a second bed under the first
+  for(const k of ['hub','night','high','worry','end']) sndLayer(SND.beds,k,'music/'+k+'.mp3',k===bed&&!W.on?.42:0);
+  const fl=ph==='play'&&!hi&&!W.on?(S.flow||0):0, fb=bed==='night'?'high':'night';   // flow stacks a second bed under the first
   for(const k of ['night','high']) sndLayer(SND.beds,'flow_'+k,'music/'+k+'.mp3',k===fb?fl*.2:0);
   const yard=ph==='play'&&P.z>13.5?1:0, dawn=ph==='card'||ph==='end'?1:0;
-  sndLayer(SND.amb,'room','sfx/room.mp3',ph==='play'?.22*(1-yard):0);
-  sndLayer(SND.amb,'yard','sfx/yard.mp3',ph==='play'?.3*yard:0);
+  sndLayer(SND.amb,'room','sfx/room.mp3',ph==='play'&&!W.on?.22*(1-yard):0);
+  sndLayer(SND.amb,'yard','sfx/yard.mp3',ph==='play'&&!W.on?.3*yard:0);
   sndLayer(SND.amb,'dawn','sfx/dawn.mp3',.25*dawn);
   if(AU.muted&&SND.voice){ try{ SND.voice.pause(); }catch(e){} SND.voice=null; SND.duck=1; }
   const mute=AU.muted?0:1, k=Math.min(1,dt*1.6);
@@ -39,5 +39,5 @@ function sndTick(dt){
     const v=a.volume+(want-a.volume)*k; a.volume=clamp(Math.abs(v-want)<.004?want:v);
     if(a.volume>0&&a.paused) a.play().catch(()=>{}); else if(a.volume===0&&!a.paused&&want===0) a.pause();
   }
-  if(ph==='play'&&!C){ const v=Math.hypot(P.vx,P.vz); SND.stepT=(SND.stepT||0)-dt*v; if(v>.6&&SND.stepT<=0){ SND.stepT=.95; sndFx('step',.35); } }
+  if(ph==='play'&&!C&&!W.on){ const v=Math.hypot(P.vx,P.vz); SND.stepT=(SND.stepT||0)-dt*v; if(v>.6&&SND.stepT<=0){ SND.stepT=.95; sndFx('step',.35); } }
 }

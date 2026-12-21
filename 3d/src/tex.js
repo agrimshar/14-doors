@@ -36,6 +36,8 @@ function mkTextures(){
   },1.8);
   TEX.blade=cTex(32,64,(g,w,h)=>{ g.clearRect(0,0,w,h); const gd=g.createLinearGradient(0,h,0,0); gd.addColorStop(0,'#1f4a1e'); gd.addColorStop(1,'#7fcf6a'); g.fillStyle=gd; g.beginPath(); g.moveTo(w*.5-6,h); g.lineTo(w*.5+6,h); g.quadraticCurveTo(w*.5+3,h*.4,w*.5,0); g.quadraticCurveTo(w*.5-3,h*.4,w*.5-6,h); g.fill(); },1);
   TEX.blade.wrapS=TEX.blade.wrapT=THREE.ClampToEdgeWrapping;
+  TEX.glow=cTex(64,64,(g,w,h)=>{ const d=g.createRadialGradient(32,32,0,32,32,32); d.addColorStop(0,'#fff'); d.addColorStop(1,'#000'); g.fillStyle=d; g.fillRect(0,0,w,h); });
+  TEX.fade=cTex(4,64,(g,w,h)=>{ const d=g.createLinearGradient(0,h,0,0); d.addColorStop(0,'#fff'); d.addColorStop(1,'#000'); g.fillStyle=d; g.fillRect(0,0,w,h); }); TEX.fade.wrapT=TEX.glow.wrapS=TEX.glow.wrapT=THREE.ClampToEdgeWrapping;
   TEX.win=cTex(128,256,(g,w,h)=>{
     g.fillStyle='#07060c'; g.fillRect(0,0,w,h); const cols=['#ffd27a','#7af0ff','#ff7ad9','#fff2d0','#9ab0ff'];
     for(let y=6;y<h-6;y+=14) for(let x=4;x<w-4;x+=12){ if(Math.random()<.42){ g.fillStyle=cols[Math.floor(Math.random()*cols.length)]; g.globalAlpha=.35+Math.random()*.65; g.fillRect(x,y,7,9); } }
